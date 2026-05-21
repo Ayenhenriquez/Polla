@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { getSession } from '@/lib/auth'
 import { Navbar } from '@/components/navbar'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Users, CalendarDays, Trophy, TrendingUp, Star } from 'lucide-react'
+import { Users, CalendarDays, Trophy, TrendingUp } from 'lucide-react'
 import Link from 'next/link'
 
 export default async function AdminPage() {
@@ -48,10 +48,6 @@ export default async function AdminPage() {
     .select('*', { count: 'exact', head: true })
     .eq('status', 'pending')
 
-  const { count: specialBetsCount } = await supabase
-    .from('special_bets')
-    .select('*', { count: 'exact', head: true })
-
   return (
     <div className="min-h-screen bg-background">
       <Navbar username={profile.username} points={profile.points} isAdmin={true} />
@@ -67,7 +63,7 @@ export default async function AdminPage() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           <Card className="bg-card border-border">
             <CardContent className="p-6">
               <div className="flex items-center gap-4">
@@ -123,26 +119,12 @@ export default async function AdminPage() {
               </div>
             </CardContent>
           </Card>
-
-          <Card className="bg-card border-border">
-            <CardContent className="p-6">
-              <div className="flex items-center gap-4">
-                <div className="p-3 rounded-lg bg-primary/10">
-                  <Star className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-foreground">{specialBetsCount || 0}</div>
-                  <div className="text-sm text-muted-foreground">Ap. Especiales</div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
         </div>
 
         {/* Quick Actions */}
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6">
           <Link href="/admin/users">
-            <Card className="bg-card border-border hover:border-primary/50 transition-colors cursor-pointer h-full">
+            <Card className="bg-card border-border hover:border-primary/50 transition-colors cursor-pointer">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">
                   <Users className="h-5 w-5 text-primary" />
@@ -161,7 +143,7 @@ export default async function AdminPage() {
           </Link>
 
           <Link href="/admin/matches">
-            <Card className="bg-card border-border hover:border-primary/50 transition-colors cursor-pointer h-full">
+            <Card className="bg-card border-border hover:border-primary/50 transition-colors cursor-pointer">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">
                   <CalendarDays className="h-5 w-5 text-secondary" />
@@ -174,25 +156,6 @@ export default async function AdminPage() {
               <CardContent>
                 <p className="text-sm text-muted-foreground">
                   Los puntos se calculan automaticamente al registrar resultados.
-                </p>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link href="/admin/special-bets">
-            <Card className="bg-card border-border hover:border-primary/50 transition-colors cursor-pointer h-full">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-foreground">
-                  <Star className="h-5 w-5 text-primary" />
-                  Apuestas Especiales
-                </CardTitle>
-                <CardDescription>
-                  Configura fecha limite y resuelve apuestas especiales
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Campeon, subcampeon, goleador y valla menos vencida.
                 </p>
               </CardContent>
             </Card>
