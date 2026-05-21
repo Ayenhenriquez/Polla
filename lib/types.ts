@@ -84,6 +84,28 @@ export interface LeaderboardEntry {
   exact_predictions: number
 }
 
+export interface SpecialBet {
+  id: string
+  user_id: string
+  bet_type: 'champion' | 'runner_up' | 'top_scorer' | 'least_goals_conceded'
+  team_id: string | null
+  player_id: string | null
+  points_won: number
+  status: 'pending' | 'won' | 'lost'
+  created_at: string
+  updated_at: string
+  team?: Team
+  player?: Player
+}
+
+export interface Setting {
+  id: string
+  key: string
+  value: string | null
+  created_at: string
+  updated_at: string
+}
+
 // Scoring system constants
 export const POINTS = {
   EXACT_SCORE: 5,        // Adivinar marcador exacto
@@ -92,4 +114,14 @@ export const POINTS = {
   PARTIAL_SCORE: 1,      // Adivinar goles de un solo equipo
   SCORER_CORRECT: 1,     // Adivinar un goleador
   ALL_SCORERS: 6,        // Adivinar todos los goleadores (si hay mas de 2 goles)
+}
+
+// Special bets points
+export const SPECIAL_POINTS = {
+  CHAMPION: 15,              // Campeon del mundial
+  RUNNER_UP: 8,              // Subcampeon del mundial
+  TOP_SCORER: 10,            // Goleador del mundial
+  LEAST_GOALS_CONCEDED: 10,  // Valla menos vencida
+  SEMIFINAL_EXACT: 7,        // Resultado exacto en semifinal
+  FINAL_EXACT: 10,           // Resultado exacto en final
 }
